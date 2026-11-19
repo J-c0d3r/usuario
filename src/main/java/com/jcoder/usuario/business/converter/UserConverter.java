@@ -19,7 +19,7 @@ public class UserConverter {
                 .nome(userDTO.getNome())
                 .email(userDTO.getEmail())
                 .senha(userDTO.getSenha())
-                .enderecos(toAddressList(userDTO.getAddressDTOList()))
+                .enderecos(toAddressList(userDTO.getEnderecos()))
                 .telefones(toTelephoneList(userDTO.getTelephoneDTOList()))
                 .build();
     }
@@ -57,7 +57,7 @@ public class UserConverter {
                 .nome(user.getNome())
                 .email(user.getEmail())
                 .senha(user.getSenha())
-                .addressDTOList(toAddressListDTO(user.getEnderecos()))
+                .enderecos(toAddressListDTO(user.getEnderecos()))
                 .telephoneDTOList(toTelephoneListDTO(user.getTelefones()))
                 .build();
     }
