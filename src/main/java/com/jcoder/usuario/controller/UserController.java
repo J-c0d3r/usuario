@@ -1,8 +1,9 @@
 package com.jcoder.usuario.controller;
 
 import com.jcoder.usuario.business.UserService;
+import com.jcoder.usuario.business.dto.AddressDTO;
+import com.jcoder.usuario.business.dto.TelephoneDTO;
 import com.jcoder.usuario.business.dto.UserDTO;
-import com.jcoder.usuario.infrastructure.entity.User;
 import com.jcoder.usuario.infrastructure.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +36,7 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<User> buscaUsuarioPorEmail(@RequestParam("email") String email) {
+    public ResponseEntity<UserDTO> buscaUsuarioPorEmail(@RequestParam("email") String email) {
         return ResponseEntity.ok(userService.buscarUsuarioPorEmail(email));
     }
 
@@ -50,5 +51,18 @@ public class UserController {
         return ResponseEntity.ok(userService.updateUserData(token, userDTO));
     }
 
+    @PutMapping("/endereco")
+    public ResponseEntity<AddressDTO> updateAddress(@RequestBody AddressDTO dto, @RequestParam("id") Long id) {
+        return ResponseEntity.ok(userService.updateAddress(id, dto));
+    }
+
+    @PutMapping("/telefone")
+    public ResponseEntity<TelephoneDTO> updateTelephone(@RequestBody TelephoneDTO dto, @RequestParam("id") Long id) {
+        return ResponseEntity.ok(userService.updateTelephone(id, dto));
+    }
 
 }
+
+
+
+
