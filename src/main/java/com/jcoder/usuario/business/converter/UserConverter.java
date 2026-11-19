@@ -13,6 +13,8 @@ import java.util.List;
 @Component
 public class UserConverter {
 
+    ///  DTO ->>> ENTITY
+    ///
     public User toUser(UserDTO userDTO) {
 
         return User.builder()
@@ -50,7 +52,40 @@ public class UserConverter {
                 .build();
     }
 
+    public User updateUser(UserDTO userDTO, User userEntity) {
+        return User.builder()
+                .id(userEntity.getId())
+                .nome(userDTO.getNome() != null ? userDTO.getNome() : userEntity.getNome())
+                .email(userDTO.getEmail() != null ? userDTO.getEmail() : userEntity.getEmail())
+                .senha(userDTO.getSenha() != null ? userDTO.getSenha() : userEntity.getSenha())
+                .enderecos(userEntity.getEnderecos())
+                .telefones(userEntity.getTelefones())
+                .build();
+    }
 
+    public Address updateAddress(AddressDTO addressDTO, Address address) {
+        return Address.builder()
+                .id(address.getId())
+                .rua(addressDTO.getRua() != null ? addressDTO.getRua() : address.getRua())
+                .numero(addressDTO.getNumero() != null ? addressDTO.getNumero() : address.getNumero())
+                .cidade(addressDTO.getCidade() != null ? addressDTO.getCidade() : address.getCidade())
+                .cep(addressDTO.getCep() != null ? addressDTO.getCep() : address.getCep())
+                .complemento(addressDTO.getComplemento() != null ? addressDTO.getComplemento() : address.getComplemento())
+                .estado(addressDTO.getEstado() != null ? addressDTO.getEstado() : address.getEstado())
+                .build();
+    }
+
+    public Telephone updateTelephone(TelephoneDTO dto, Telephone entity) {
+        return Telephone.builder()
+                .id(entity.getId())
+                .ddd(dto.getDdd() != null ? dto.getDdd() : entity.getDdd())
+                .numero(dto.getNumero() != null ? dto.getNumero() : entity.getNumero())
+                .build();
+    }
+
+
+    ///  ENTITY ->>> DTO
+    ///
     public UserDTO toUserDTO(User user) {
 
         return UserDTO.builder()
@@ -68,6 +103,7 @@ public class UserConverter {
 
     public AddressDTO toAddressDTO(Address address) {
         return AddressDTO.builder()
+                .id(address.getId())
                 .rua(address.getRua())
                 .numero(address.getNumero())
                 .cidade(address.getCidade())
@@ -83,6 +119,7 @@ public class UserConverter {
 
     public TelephoneDTO toTelephoneDTO(Telephone telephone) {
         return TelephoneDTO.builder()
+                .id(telephone.getId())
                 .ddd(telephone.getDdd())
                 .numero(telephone.getNumero())
                 .build();
