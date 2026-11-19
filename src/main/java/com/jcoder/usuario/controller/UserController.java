@@ -30,7 +30,7 @@ public class UserController {
     public String login(@RequestBody UserDTO userDTO) {
         Authentication authentication = authenticationManager
                 .authenticate(new UsernamePasswordAuthenticationToken(userDTO.getEmail(), userDTO.getSenha())
-        );
+                );
         return "Bearer " + jwtUtil.generateToken(authentication.getName());
     }
 
@@ -44,5 +44,11 @@ public class UserController {
         userService.deletaUserPorEmail(email);
         return ResponseEntity.ok().build();
     }
+
+    @PutMapping
+    public ResponseEntity<UserDTO> updateUserData(@RequestBody UserDTO userDTO, @RequestHeader("Authorization") String token) {
+        return ResponseEntity.ok(userService.updateUserData(token, userDTO));
+    }
+
 
 }

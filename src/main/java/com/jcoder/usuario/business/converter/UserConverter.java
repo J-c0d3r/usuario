@@ -13,6 +13,8 @@ import java.util.List;
 @Component
 public class UserConverter {
 
+    ///  DTO ->>> ENTITY
+    ///
     public User toUser(UserDTO userDTO) {
 
         return User.builder()
@@ -50,7 +52,20 @@ public class UserConverter {
                 .build();
     }
 
+    public User updateUser(UserDTO userDTO, User userEntity) {
+        return User.builder()
+                .id(userEntity.getId())
+                .nome(userDTO.getNome() != null ? userDTO.getNome() : userEntity.getNome())
+                .email(userDTO.getEmail() != null ? userDTO.getEmail() : userEntity.getEmail())
+                .senha(userDTO.getSenha() != null ? userDTO.getSenha() : userEntity.getSenha())
+                .enderecos(userEntity.getEnderecos())
+                .telefones(userEntity.getTelefones())
+                .build();
+    }
 
+
+    ///  ENTITY ->>> DTO
+    ///
     public UserDTO toUserDTO(User user) {
 
         return UserDTO.builder()
