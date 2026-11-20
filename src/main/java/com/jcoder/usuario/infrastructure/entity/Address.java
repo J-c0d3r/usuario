@@ -34,4 +34,7 @@ public class Address {
     @Column(name = "cep", length = 9)
     private String cep;
 
+    @Column(name = "user_id")
+    private Long user_id;
+
 }

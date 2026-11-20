@@ -83,6 +83,26 @@ public class UserConverter {
                 .build();
     }
 
+    public Address toAddressEntity(AddressDTO dto, Long idUser) {
+        return Address.builder()
+                .rua(dto.getRua())
+                .numero(dto.getNumero())
+                .cidade(dto.getCidade())
+                .estado(dto.getEstado())
+                .complemento(dto.getComplemento())
+                .cep(dto.getCep())
+                .user_id(idUser)
+                .build();
+    }
+
+    public Telephone toTelephoneEntity(TelephoneDTO dto, Long idUser) {
+        return Telephone.builder()
+                .numero(dto.getNumero())
+                .ddd(dto.getDdd())
+                .user_id(idUser)
+                .build();
+    }
+
 
     ///  ENTITY ->>> DTO
     ///
