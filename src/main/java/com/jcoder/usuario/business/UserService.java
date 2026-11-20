@@ -100,8 +100,27 @@ public class UserService {
         Telephone telephone = userConverter.updateTelephone(telephoneDTO, entity);
 
         return userConverter.toTelephoneDTO(telephoneRepository.save(telephone));
-
     }
+
+    public AddressDTO registerAddress(String token, AddressDTO dto) {
+        String email = jwtUtil.extractEmailToken(token.substring(7));
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Email nao localizado " + email));
+
+        Address address = userConverter.toAddressEntity(dto, user.getId());
+        Address addressEntity = addressRepository.save(address);
+        return userConverter.toAddressDTO(addressEntity);
+    }
+
+    public TelephoneDTO registerTelephone(String token, TelephoneDTO dto) {
+        String email = jwtUtil.extractEmailToken(token.substring(7));
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Email nao localizado " + email));
+
+        Telephone tel = userConverter.toTelephoneEntity(dto, user.getId());
+        return userConverter.toTelephoneDTO(telephoneRepository.save(tel));
+    }
+
 
 }
 

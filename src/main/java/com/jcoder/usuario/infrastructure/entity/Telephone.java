@@ -22,4 +22,7 @@ public class Telephone {
     @Column(name = "ddd", length = 3)
     private String ddd;
 
+    @Column(name = "user_id")
+    private Long user_id;
+
 }

@@ -61,6 +61,18 @@ public class UserController {
         return ResponseEntity.ok(userService.updateTelephone(id, dto));
     }
 
+    @PostMapping("/endereco")
+    public ResponseEntity<AddressDTO> registerAddress(@RequestBody AddressDTO dto,
+                                                      @RequestHeader("Authorization") String token) {
+        return ResponseEntity.ok(userService.registerAddress(token, dto));
+    }
+
+    @PostMapping("/telefone")
+    public ResponseEntity<TelephoneDTO> registerTelephone(@RequestBody TelephoneDTO dto,
+                                                          @RequestHeader("Authorization") String token) {
+        return ResponseEntity.ok(userService.registerTelephone(token, dto));
+    }
+
 }
 
 
